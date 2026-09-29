@@ -1,4 +1,4 @@
-# RATs: Playful Agentic Robot Learning
+# RATs: Playful Agentic Robot Learning (CoRL 2026 Spotlight)
 
 [Project Page](https://Playful-RATs.github.io) &ensp;|&ensp; [Paper](https://playful-rats.github.io/assets/papers/rats-paper.pdf) &ensp;|&ensp; [arXiv](https://arxiv.org/abs/2606.19419)
 
@@ -117,11 +117,11 @@ Reuse LIBERO-learned skills as planner context in Robosuite and on a real Franka
 ## Citation
 
 ```bibtex
-@article{rats2026playful,
-  title   = {Playful Agentic Robot Learning},
-  author  = {Zhang, Junyi and Ge, Jiaxin and Yoo, Hanjun and Fu, Letian and Yang, Zihan and Liu, Yaowei and Saravanan, Raj and Yin, Shaofeng and Yu, Justin and Niu, Dantong and Wang, Zirui and Herzig, Roei and Goldberg, Ken and Bai, Yutong and Chan, David M. and Stoica, Ion and Kanazawa, Angjoo and Lei, Jiahui and Feng, Haiwen and Darrell, Trevor},
-  journal = {arXiv preprint arXiv:2606.19419},
-  year    = {2026}
+@inproceedings{rats2026playful,
+  title     = {Playful Agentic Robot Learning},
+  author    = {Zhang, Junyi and Ge, Jiaxin and Yoo, Hanjun and Fu, Letian and Yang, Zihan and Liu, Yaowei and Saravanan, Raj and Yin, Shaofeng and Yu, Justin and Niu, Dantong and Wang, Zirui and Herzig, Roei and Goldberg, Ken and Bai, Yutong and Chan, David M. and Stoica, Ion and Kanazawa, Angjoo and Lei, Jiahui and Feng, Haiwen and Darrell, Trevor},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2026}
 }
 ```
 
