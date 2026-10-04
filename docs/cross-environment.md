@@ -17,32 +17,35 @@ capx-baseline/env_configs/robosuite_7task_10trial_compare/
 ```
 
 Each `*_rats_iter050.yaml` config loads the frozen LIBERO skill library in
-planner mode. Run one pair like this:
+planner mode. Start the OpenRouter proxy for skill selection as described in
+[Model Proxy](../capx-baseline/README.md#model-proxy). Run all seven tasks with
+five environment seeds per invocation, repeated independently ten times
+(50 trials per task and condition):
 
 ```bash
 cd capx-baseline
 source .venv-robosuite/bin/activate
 
-python -m capx.envs.launch \
-  --config-path env_configs/robosuite_7task_10trial_compare/cube_lifting_no_rats.yaml \
-  --model google/gemini-3.1-pro-preview \
-  --output-dir outputs/robosuite_compare/cube_lifting_no_rats
-
-python -m capx.envs.launch \
-  --config-path env_configs/robosuite_7task_10trial_compare/cube_lifting_rats_iter050.yaml \
-  --model google/gemini-3.1-pro-preview \
-  --output-dir outputs/robosuite_compare/cube_lifting_rats_iter050
+(
+  set -e
+  for run in {1..10}; do
+    for task in cube_lifting cube_restack cube_stack nut_assembly \
+                spill_wipe two_arm_handover two_arm_lift; do
+      for condition in no_rats rats_iter050; do
+        python -m capx.envs.launch \
+          --config-path "env_configs/robosuite_7task_10trial_compare/${task}_${condition}.yaml" \
+          --model google/gemini-3.1-pro-preview \
+          --total-trials 5 \
+          --output-dir "outputs/robosuite_compare/run${run}/${task}_${condition}"
+      done
+    done
+  done
+)
 ```
 
-To run the full seven-task comparison, repeat that pair for:
-
-- `cube_lifting`
-- `cube_restack`
-- `cube_stack`
-- `nut_assembly`
-- `spill_wipe`
-- `two_arm_handover`
-- `two_arm_lift`
+Each invocation uses seeds 1–5; keep `--total-trials 5` to repeat those same
+seeds. Use a fresh output directory for a new evaluation. Score task success
+using `Task Completed` in the trial summaries.
 
 ## Real World
 

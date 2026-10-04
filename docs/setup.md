@@ -231,8 +231,7 @@ uv sync --frozen --active --extra libero --extra contactgraspnet
 For Robosuite transfer, use a separate Robosuite-enabled env:
 
 ```bash
-git submodule update --init --depth 1 rats/third_party/robosuite
-
+# Still in capx-baseline; setup_third_party.sh also prepares Robosuite.
 uv venv .venv-robosuite --python 3.10
 source .venv-robosuite/bin/activate
 uv sync --frozen --active --extra robosuite --extra contactgraspnet

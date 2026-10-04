@@ -509,12 +509,13 @@ def _maybe_apply_external_skill_planner(
         planner_model=env_cfg.external_skill_planner_model,
     )
 
+    if result.get("error"):
+        raise RuntimeError(f"External skill selection failed: {result['error']}")
+
     selected_prompt = result.get("selected_skills_prompt") or ""
     if selected_prompt:
         _append_policy_prompt_text(obs, selected_prompt)
         print(f"[SkillPlanner] Selected {result.get('selected_skill_count', 0)} skill(s)")
-    elif result.get("error"):
-        print(f"[SkillPlanner] Skill selection failed: {result['error']}")
     else:
         print("[SkillPlanner] Selected 0 skill(s)")
 
